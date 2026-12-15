@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+ruby ">= 3.2"
+
+# AWS SDK for Secrets Manager — used by cta_client.rb to load the HMAC signing key.
+# Pinned to the v1 major line for API stability. Run `bundle install` to generate
+# a Gemfile.lock so deployments resolve to an exact, reproducible gem version.
+gem "aws-sdk-secretsmanager", "~> 1.0"

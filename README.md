@@ -512,6 +512,32 @@ A typical HLS viewer generates ~720 segment requests/hour (2s segments) plus per
 
 Use the [AWS Pricing Calculator](https://calculator.aws/) to estimate costs for your specific viewer count and session patterns.
 
+## Security Considerations
+
+This is sample/demonstration code. Review and harden it before any production use.
+
+### API endpoints are unauthenticated by design
+
+The `/api/*` routes — `POST /token` (token generation), `POST /revoke` (session
+revocation), and `GET`/`PUT /prompt` (read and update the Bedrock analysis prompt) —
+are deployed with no authorizer (`AuthorizationType.NONE`) to keep the demo simple.
+As shipped, anyone who can reach the API can mint valid access tokens, revoke
+sessions, and overwrite the Bedrock analysis prompt. In particular, an open
+`PUT /prompt` lets a caller disable auto-revocation or trigger mass revocation of
+legitimate viewers.
+
+**Before deploying to production, you MUST add authentication** (for example a
+Cognito, IAM, or Lambda authorizer) to these endpoints — at minimum to `POST /revoke`
+and `GET`/`PUT /prompt` — and apply least-privilege authorization to `POST /token`
+so that only your entitlement/CMS backend can mint tokens.
+
+### CORS is set to allow all origins
+
+API Gateway, the CloudFront response-headers policy, and the Lambda responses are
+configured with `Access-Control-Allow-Origin: *` for demo convenience. **In
+production, scope CORS to your application's own CloudFront (or front-end) domain**
+rather than `*`, so other websites cannot drive these APIs from a visitor's browser.
+
 ## Requirements
 
 - Node.js 22+
