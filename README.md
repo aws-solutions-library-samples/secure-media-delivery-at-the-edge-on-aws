@@ -1,5 +1,9 @@
 # Secure Media Delivery at the Edge on AWS
 
+> [!IMPORTANT]
+> **A newer CTA-5007-B compliant version of this solution is recommended for new deployments.**
+> It validates standards-based CTA-5007-B Common Access Tokens at the edge and is available now on the [`cwt`](https://github.com/aws-solutions-library-samples/secure-media-delivery-at-the-edge-on-aws/tree/cwt) branch. It will be merged into `main` shortly.
+
 The Secure Media Delivery at the Edge solution protects your premium video content delivered through Amazon CloudFront from unauthorized access. The solution offers an additional layer of security based on individual access tokens added to the delivery URL. Existing or new CloudFront configurations used for Live Streaming and VOD workloads can benefit from this solution, whereby streaming operations engineers can control access to video assets by issuing individual tokens for each authorized viewer, verified at the Edge by CloudFront Functions.
 
 ## On this Page
