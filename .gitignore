@@ -33,3 +33,7 @@ temp/
 
 **/coverage
 **/coverage-reports
+
+### Environment / secrets ###
+.env
+.env.*
