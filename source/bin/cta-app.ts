@@ -23,6 +23,12 @@ if (fs.existsSync(configPath)) {
   config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 }
 
+// Optional override: `npx cdk deploy --all -c enableDemo=false`
+const enableDemoContext = app.node.tryGetContext('enableDemo');
+if (enableDemoContext !== undefined) {
+  config.main.enableDemo = enableDemoContext === true || enableDemoContext === 'true';
+}
+
 const solutionName = "CTA-5007-B Compliant Secure Media Delivery";
 const solutionVersion = "v1.0.0";
 

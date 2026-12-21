@@ -5,7 +5,6 @@ import {
   RemovalPolicy,
   Duration,
   CfnOutput,
-  CfnParameter,
   CustomResource,
   aws_cloudfront as cloudfront,
   aws_lambda as lambda,
@@ -40,27 +39,12 @@ export class CTASecureMediaStack extends Stack {
   constructor(scope: Construct, id: string, props: CTASecureMediaStackProps = {}) {
     super(scope, id, props);
 
-    const enableDemo = new CfnParameter(this, "EnableDemo", {
-      type: "String",
-      default: "true",
-      allowedValues: ["true", "false"],
-      description: "Deploy demo website",
-    });
-
-    const bedrockModel = new CfnParameter(this, "BedrockModel", {
-      type: "String",
-      default: "amazon.nova-lite-v1:0",
-      allowedValues: ["amazon.nova-pro-v1:0", "amazon.nova-lite-v1:0"],
-      description: "Bedrock model for AI analysis",
-    });
-
+    // Demo deployment is a synth-time choice (cta.config.json or `-c enableDemo=...`),
+    // because it adds or removes whole resources. It is not a CloudFormation parameter.
     const config = props.config || {
       main: {
-        enableDemo: enableDemo.valueAsString === "true",
+        enableDemo: true,
       },
-      bedrock: {
-        model: bedrockModel.valueAsString,
-      }
     };
 
     // CTA signing key
